@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import Image from "next/image"
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Menu, X, Phone, MapPin, MoveHorizontal } from "lucide-react"
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
+import { motion, useMotionTemplate, useMotionValueEvent, type MotionStyle, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { getRealisations, type Realisation } from "@/lib/realisations"
 import { getVehiculesDisponibles, type Vehicule } from "@/lib/vehicules"
 
@@ -67,12 +67,35 @@ function Hero() {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.24])
-  const shift = useTransform(scrollYProgress, [0, 1], ["0%", "-5%"])
+  // A single camera for both registered images keeps the car still at the seam.
+  const scale = useTransform(scrollYProgress, [0, .8, 1], [1, 1.13, 1.145])
+  const sweep = useTransform(scrollYProgress, [0, .14, .78, .88, 1], [-9, 23, 96, 109, 109])
+  const mobileSweep = useTransform(scrollYProgress, [0, .78, .88, 1], [-9, 96, 109, 109])
+  const edge = useMotionTemplate`${sweep}%`
+  const portraitEdge = useMotionTemplate`${mobileSweep}%`
+  const sheen = useTransform(scrollYProgress, [0, .12, .74, .88], [0, .85, .85, 0])
+  const [unavailable, setUnavailable] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const [finished, setFinished] = useState(false)
+  useMotionValueEvent(scrollYProgress, "change", progress => setFinished(progress >= .88))
+  const sticky = useRef<HTMLDivElement>(null)
+  function showRestoration() {
+    if (!ref.current || !sticky.current) return
+    const scene = ref.current.getBoundingClientRect()
+    const offset = finished ? scene.top : scene.bottom - sticky.current.offsetHeight
+    window.scrollBy({ top: offset, behavior: "smooth" })
+  }
   return <section ref={ref} id="accueil" className="vc-hero">
-    <div className="vc-hero-sticky">
-      <motion.div className="vc-hero-image" style={reduce ? undefined : { scale, x: shift }}>
-        <Image src="/editorial/hero.webp" alt="Coupé sportif graphite, illustration automobile" fill priority sizes="(max-width: 650px) 1700px, 100vw" className="vc-hero-photo" />
+    <div className="vc-hero-sticky" ref={sticky}>
+      <motion.div className="vc-hero-image" style={reduce ? undefined : { scale }}>
+        <Image src="/editorial/hero.webp" alt="Simulation de la remise en état d’un coupé graphite" fill priority unoptimized className="vc-hero-photo" onLoad={() => setLoaded(true)} />
+        {!unavailable && <motion.div aria-hidden="true" className="vc-repair"
+          style={{ "--reveal": edge, "--portrait-reveal": portraitEdge } as MotionStyle}>
+          <div className={loaded ? "vc-impact vc-impact-ready" : "vc-impact"}>
+            <Image src="/editorial/hero-before.webp" alt="" fill priority unoptimized className="vc-hero-photo" onError={() => setUnavailable(true)} />
+          </div>
+          {loaded && <motion.div className="vc-reflection" style={{ opacity: sheen }} />}
+        </motion.div>}
       </motion.div>
       <div className="vc-hero-shade" />
       <div className="vc-container vc-hero-content">
@@ -86,7 +109,9 @@ function Hero() {
           </div>
         </div>
         <div className="vc-hero-foot">
-          <a href="#services" className="vc-scroll-cue"><span className="vc-scroll-line" aria-hidden="true" /> Défiler pour découvrir</a>
+          <button type="button" className="vc-scroll-cue" onClick={showRestoration} hidden={unavailable || !loaded}>
+            <span className="vc-scroll-line" aria-hidden="true" /> {finished ? "Revoir les dégâts" : "Voir la transformation"}
+          </button>
           <span className="vc-image-caption">Visuel d’illustration</span>
           <a href={phone} className="vc-hero-phone">07 77 73 46 64 <ArrowUpRight size={15} /></a>
         </div>

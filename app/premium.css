@@ -64,9 +64,9 @@
 .vc-mobile-menu > .vc-button { margin-top: 24px; }
 
 /* First scene: image remains pinned, scale tied directly to scroll position */
-.vc-hero { position: relative; height: 145svh; min-height: 940px; background: #101316; }
+.vc-hero { position: relative; height: 198svh; min-height: 1140px; background: #101316; }
 .vc-hero-sticky { position: sticky; top: 0; height: 100svh; min-height: 660px; overflow: hidden; display: flex; align-items: center; }
-.vc-hero-image { position: absolute; inset: 0; transform-origin: 72% 54%; }
+.vc-hero-image { position: absolute; inset: 0; transform-origin: 64% 52%; }
 .vc-hero-photo { object-fit: cover; object-position: 63% 50%; }
 .vc-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,9,10,.88) 0%, rgba(6,9,10,.72) 24%, rgba(6,9,10,.20) 55%, transparent 78%), linear-gradient(0deg, rgba(6,9,10,.76), transparent 35%); }
 .vc-hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 100%; padding-top: 100px; padding-bottom: 112px; }
@@ -78,7 +78,7 @@
 .vc-hero-copy > p { font-size: clamp(16px,1.3vw,19px); line-height: 1.6; max-width: 410px; color: #e1e3e3; }
 .vc-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 35px; }
 .vc-hero-foot { position: absolute; left: var(--vc-pad); right: var(--vc-pad); bottom: 29px; padding-top: 19px; border-top: 1px solid #ffffff4d; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #d5dadf; }
-.vc-scroll-cue { display: inline-flex; align-items: center; gap: 14px; }
+.vc-scroll-cue { border: 0; color: inherit; background: transparent; padding: 0; display: inline-flex; align-items: center; gap: 14px; }
 .vc-scroll-line { position: relative; height: 28px; width: 1px; display: block; background: #ffffff51; overflow: hidden; }
 .vc-scroll-line::after { content: ""; height: 13px; width: 1px; position: absolute; inset: 0 auto auto 0; background: #fff; animation: vc-scroll 2s infinite; }
 @keyframes vc-scroll { 0% { transform: translateY(-13px); } 75%,100% { transform: translateY(28px); } }
@@ -90,6 +90,40 @@
 .vc-hero-copy > p { animation-delay: .26s; }
 .vc-hero-actions { animation-delay: .34s; }
 @keyframes vc-enter { from { opacity: .4; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+/* The moving mask reveals the restored paint beneath. Only the specular
+   highlight spans the seam, and it fades out before the hold at the end. */
+.vc-repair, .vc-impact { position: absolute; inset: 0; }
+.vc-repair { --edge: var(--reveal, -9%); pointer-events: none; }
+.vc-impact-ready {
+  mask-image: linear-gradient(90deg, transparent calc(var(--edge) - 3%), black calc(var(--edge) + 3%));
+}
+.vc-reflection {
+  position: absolute;
+  left: var(--edge);
+  top: 33%;
+  height: 52%;
+  width: 9%;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, #ddf2ff0a 28%, #e4f6ff44 48%, #f5fbffbb 50%, #cceeff35 52%, transparent 90%);
+  mask-image: linear-gradient(transparent, black 24%, black 70%, transparent);
+}
+.vc-scroll-cue[hidden] { display: none; }
+@supports not (mask-image: linear-gradient(black, transparent)) {
+  .vc-impact-ready { clip-path: inset(0 0 0 clamp(0%, var(--edge), 100%)); }
+}
+@media (max-aspect-ratio: 5/4) {
+  .vc-repair { --edge: var(--portrait-reveal, -9%); }
+  .vc-reflection { width: 15%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vc-repair, .vc-scroll-cue { display: none; }
+}
+@media (scripting: none) {
+  .vc-repair, .vc-scroll-cue { display: none; }
+  .vc-site .vc-hero { height: auto; min-height: 0; }
+}
 
 /* Editorial expertise */
 .vc-expertise-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0,.95fr); gap: clamp(32px, 5.8vw, 98px); align-items: stretch; }
@@ -205,7 +239,7 @@
   .vc-section-intro { max-width: 510px; }
   .vc-expertise-grid { grid-template-columns: 1fr; }
   .vc-paint-visual { min-height: 0; aspect-ratio: 16/10; }
-  .vc-hero { min-height: 860px; }
+  .vc-hero { min-height: 1050px; }
   .vc-hero-title { max-width: 600px; }
   .vc-contact-grid { gap: 40px; }
   .vc-site section[id] { scroll-margin-top: 70px; }
@@ -215,11 +249,13 @@
   .vc-section { padding-block: 75px; }
   .vc-heading { font-size: clamp(44px, 11vw, 70px); letter-spacing: -.065em; }
   .vc-nav-inner { min-height: 64px; }
-  .vc-hero { height: 118svh; min-height: 0; }
+  .vc-hero { height: 178svh; min-height: 0; }
   .vc-hero-sticky { min-height: 0; }
   .vc-hero-content { padding-top: 75px; padding-bottom: 92px; justify-content: flex-end; }
   .vc-site .vc-hero-title { font-size: clamp(48px, 11vw, 75px); margin: 15px 0 16px; letter-spacing: -.065em; }
-  .vc-hero-photo { object-position: 68% 42%; }
+  .vc-hero-image { bottom: 32%; transform-origin: 52% 54%; }
+  .vc-hero-photo { object-position: 68% 50%; }
+  .vc-hero-image { mask-image: linear-gradient(black 66%, transparent 100%); }
   .vc-hero-shade { background: linear-gradient(0deg,#080b0ef5 0%,#080b0eca 32%,#080b0e18 72%,#080b0e65 100%); }
   .vc-hero-copy .vc-kicker { font-size: 10px; letter-spacing: .1em; }
   .vc-hero-copy > p { max-width: 310px; font-size: 15px; line-height: 1.5; }
@@ -260,9 +296,20 @@
   .vc-hero-sticky,.vc-detail-sticky { min-height: 540px; }
   .vc-site .vc-hero-title { font-size: clamp(55px,6.3vw,85px); }
 }
+@media (max-height: 660px) and (max-width: 650px) {
+  .vc-hero-image { bottom: 41%; }
+  .vc-hero-actions { flex-direction: row; align-items: center; gap: 12px; }
+  .vc-hero-copy > p { font-size: 14px; }
+  .vc-site .vc-hero-title { font-size: clamp(36px, 10.5vw, 58px); margin-block: 10px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .vc-site .vc-hero { height: calc(520px + 90svh); min-height: 0; }
+  .vc-site .vc-hero-sticky { min-height: 520px; top: calc(100svh - 520px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vc-site *, .vc-site *::before, .vc-site *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
   .vc-site .vc-hero,.vc-site .vc-detail-scene { height: auto; min-height: 0; }
-  .vc-site .vc-hero-sticky,.vc-site .vc-detail-sticky { position: relative; min-height: 520px; height: 100svh; }
+  .vc-site .vc-hero-sticky,.vc-site .vc-detail-sticky { position: relative; top: auto; min-height: 520px; height: 100svh; }
   html { scroll-behavior: auto; }
 }
