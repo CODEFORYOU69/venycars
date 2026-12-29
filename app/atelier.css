@@ -1,0 +1,115 @@
+/* A burnished highlight passes through each title as it reaches the centre. */
+.vc-site { --ink-first:#aaa6a0; --ink-glint:#ffb27b; --ink-last:#faf6ee; }
+.vc-paper { --ink-first:#847e76; --ink-glint:#b45326; --ink-last:#191815; }
+.vc-ink {
+  display:inline-block; padding:.1em .14em; margin:-.1em -.14em; vertical-align:top;
+  background:linear-gradient(102deg,var(--ink-last) 30%,var(--ink-glint) 48%,var(--ink-first) 68%) 0 50% / 340% 100% no-repeat;
+  background-clip:text; -webkit-background-clip:text; color:transparent;
+}
+.vc-ink em { font-weight:400; }
+.vc-site :is(.vc-comparison-copy,.vc-vehicle-copy) h3 { font:400 clamp(32px,3vw,54px)/1.08 var(--display),serif; letter-spacing:-.025em; }
+.vc-chapters { display:grid; grid-template-columns:52% 48%; align-items:start; }
+.vc-plates { position:sticky; top:84px; height:calc(100svh - 84px); overflow:hidden; background:#272625; }
+.vc-frame,.vc-frame > div,.vc-headlamp > div,.vc-horizon,.vc-horizon > div,.vc-tail { position:absolute; inset:0; }
+.vc-frame:first-child img { object-position:50% 34%; }
+.vc-frame:nth-child(3) img { object-position:36% center; }
+.vc-rule { position:absolute; height:2px; background:#fff4; bottom:6%; inset-inline:7%; }
+.vc-rule div { height:100%; background:#ffdfb8; transform-origin:left; }
+.vc-inline-plate { display:none; }
+.vc-notes article { display:grid; align-items:center; min-height:82svh; padding:60px 6vw; }
+.vc-note { max-width:620px; }
+.vc-note .vc-kicker,.vc-claim .vc-kicker { color:#9c4a26; }
+.vc-site .vc-note .vc-heading { font-size:clamp(54px,7.65vw,148px); line-height:.94; }
+.vc-site .vc-note p:last-of-type,.vc-claim-story p:last-of-type,.vc-market p { margin:30px 0; max-width:390px; color:#4c4845; line-height:1.65; font-size:clamp(15px,1.22vw,19px); }
+.vc-site .vc-note .vc-text-link:hover,.vc-market .vc-text-link:hover { opacity:1; color:#a54c26; }
+
+/* Framing is attached to the section, leaving native scroll and anchor links intact. */
+.vc-claim { position:relative; background:#100f0e; isolation:isolate; display:grid; }
+.vc-headlamp,.vc-claim-story { grid-area:1/1; }
+.vc-headlamp { position:sticky; align-self:start; top:0; height:100svh; overflow:hidden; z-index:-1; }
+.vc-headlamp > div { transform-origin:66% 45%; }
+.vc-headlamp img { object-position:64% center; }
+.vc-headlamp::after,.vc-signature::before,.vc-horizon::after { content:""; position:absolute; inset:0; pointer-events:none; }
+.vc-headlamp::after { background:linear-gradient(90deg,#090908fa 0%,#100e0cd9 29%,#0d0b0959 55%,transparent 84%),linear-gradient(0deg,#0807067d,transparent 42%); }
+.vc-claim-story > div { min-height:78svh; padding:80px 0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.vc-claim-story > div + div { padding-top:36px; }
+.vc-claim .vc-kicker { color:var(--vc-steel); }
+.vc-site .vc-claim .vc-heading { font-size:clamp(68px,8.35vw,144px); line-height:.95; }
+.vc-site .vc-claim-story p:last-of-type { color:#efeae5; text-shadow:0 1px 5px #0005; }
+.vc-site .vc-sum { margin:24px 0 6px; font:400 clamp(145px,19vw,300px)/.86 var(--display),serif; letter-spacing:-.055em; --ink-last:#f9d4af; }
+.vc-sum em { font-size:.62em; }
+
+.vc-drive { position:relative; height:clamp(530px,47vw,95svh); isolation:isolate; background:#fdfdfc; }
+.vc-horizon { overflow:hidden; z-index:-1; }
+.vc-horizon img { object-position:55% 65%; }
+.vc-horizon::after { background:linear-gradient(#fff 0%,#ffffffe3 12%,#ffffff95 32%,transparent 56%); }
+.vc-drive-caption { text-align:center; padding-top:clamp(60px,6.7vw,12svh); }
+.vc-site .vc-drive-caption .vc-heading { font-size:min(11.9vw,22svh); margin-top:14px; letter-spacing:-.045em; }
+.vc-drive-caption .vc-kicker { justify-content:center; }
+.vc-market { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:5vw; padding:clamp(60px,7vw,130px) 0; }
+.vc-site .vc-market h3 { font:400 clamp(58px,7.4vw,132px)/.97 var(--display),serif; letter-spacing:-.035em; }
+.vc-site .vc-market p { margin-top:0; max-width:475px; }
+.vc-stock .vc-stock-grid,.vc-stock .vc-state { padding-bottom:80px; }
+
+.vc-site .vc-contact-grid { align-items:start; }
+.vc-contact-grid > div:first-child { position:sticky; top:108px; }
+.vc-site .vc-contact-form { padding:0; counter-reset:field; }
+.vc-site .vc-contact-form h3 { font-size:clamp(42px,4.35vw,80px); line-height:1; }
+.vc-site .vc-contact-form label { margin:32px 0 0; font-size:13px; }
+.vc-contact-form label::before { counter-increment:field; content:"0" counter(field) "  /  "; white-space:pre; color:#c38d68; font-size:11px; }
+.vc-site .vc-contact-form :is(input,textarea) { padding:13px 0; transition:background-size .45s; background:linear-gradient(#f3bf97,#f3bf97) left bottom / 0 2px no-repeat; }
+.vc-site .vc-contact-form :is(input,textarea):focus { outline:none; background-size:100% 2px; }
+.vc-site .vc-contact-form button { margin-top:32px; justify-content:space-between; min-height:58px; }
+.vc-site .vc-contact-info .vc-contact-phone { font:400 clamp(36px,4vw,70px)/1 var(--display),serif; letter-spacing:-.015em; }
+.vc-site .vc-contact-lead { color:#bbb7b2; font-size:16px; }
+.vc-site .vc-footer { padding:0 0 30px; border:0; }
+.vc-signature { position:relative; display:grid; place-items:center; height:clamp(390px,49vw,84svh); overflow:hidden; isolation:isolate; margin-bottom:40px; }
+.vc-tail { z-index:-2; }
+.vc-tail img { object-position:50% 49%; }
+.vc-signature::before { z-index:-1; background:linear-gradient(#101010 0%,#08070655 33%,#08070655 58%,#101010 100%); }
+.vc-signature a { font:400 min(22.5vw,36svh)/1 var(--display),serif; letter-spacing:-.05em; }
+.vc-signature em { margin-left:-.04em; }
+
+@media (max-width:900px),(max-height:550px),(prefers-reduced-motion:reduce),(scripting:none) {
+  .vc-chapters { display:block; }
+  .vc-plates { display:none; }
+  .vc-notes article { padding:0 0 75px; min-height:0; }
+  .vc-inline-plate { display:block; position:relative; height:clamp(250px,46svh,85vw); overflow:hidden; }
+  .vc-inline-plate img { object-position:50% 38%; }
+  .vc-note { margin:40px var(--vc-pad) 0; }
+  .vc-site .vc-note .vc-heading { font-size:clamp(56px,15.4vw,92px); margin-top:16px; }
+  .vc-site .vc-note p:last-of-type { margin:22px 0; }
+  .vc-contact-grid > div:first-child { position:static; }
+}
+@media (max-width:900px) {
+  .vc-headlamp img { object-position:68% center; }
+  .vc-headlamp::after { background:linear-gradient(0deg,#100e0cfd 0%,#100e0ce0 38%,#0d0b0980 62%,transparent 92%); }
+  .vc-claim-story > div { min-height:94svh; justify-content:flex-end; padding:70px 0; }
+  .vc-claim-story > div + div { min-height:76svh; }
+  .vc-site .vc-claim .vc-heading { font-size:clamp(56px,15vw,94px); }
+  .vc-site .vc-sum { font-size:clamp(118px,34vw,220px); }
+  .vc-site .vc-claim-story p:last-of-type { margin:21px 0; max-width:340px; }
+  .vc-market { grid-template-columns:1fr; gap:28px; }
+  .vc-site .vc-market h3 { font-size:clamp(52px,14vw,85px); }
+  .vc-site .vc-market p { margin-bottom:22px; }
+  .vc-drive { height:clamp(330px,80vw,490px); }
+  .vc-drive-caption { padding-top:50px; }
+  .vc-site .vc-drive-caption .vc-heading { font-size:15.5vw; }
+  .vc-horizon img { object-position:54% 60%; }
+  .vc-site .vc-contact-grid { grid-template-columns:1fr; gap:64px; }
+  .vc-site .vc-contact .vc-heading { font-size:clamp(53px,14.7vw,90px); }
+  .vc-site .vc-contact-form { padding-top:44px; border-top:1px solid #fff4; }
+  .vc-signature { height:65svh; margin-bottom:20px; }
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .vc-inline-plate img { animation:vc-detail linear both; animation-timeline:view(); animation-range:entry 0% exit 100%; }
+    @keyframes vc-detail { from { transform:scale(1.02) } to { transform:scale(1.21) } }
+  }
+}
+@media (prefers-reduced-motion:reduce),(scripting:none),(forced-colors:active) {
+  .vc-ink { color:inherit; background:none; transform:none!important; }
+  .vc-claim-story > div,.vc-claim-story > div + div { min-height:0; }
+  .vc-headlamp { position:relative; height:100%; }
+  .vc-headlamp::after { background:#0c0b09bd; }
+}
