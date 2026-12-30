@@ -98,6 +98,12 @@ export default function AdminDashboard() {
 
   return (
     <div>
+      <aside className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl">
+        <div><h2 className="font-semibold">Avis Google</h2>
+          <p className="text-sm text-gray-600">À afficher au comptoir pour tous les clients, sans contrepartie.</p>
+        </div>
+        <a className="underline underline-offset-4" href="/avis-veny-cars.png" download>Télécharger le QR code</a>
+      </aside>
       {/* Tabs */}
       <div className="flex gap-2 mb-6">
         <button

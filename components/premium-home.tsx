@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
+import { directory, slugs, projectPath, workshop, hours } from "@/lib/workshop"
 import { Studio } from "./studio"
 import { Services, Insurance, Drive, Ink, Signature } from "./atelier"
 import { Instrument_Serif } from "next/font/google"
@@ -16,14 +17,16 @@ const links = [
   ["L’atelier", "#services"], ["Avant / Après", "#transformation"],
   ["Assurance", "#loi-hamon"], ["Véhicules", "#achat-vente"],
 ] as const
-const phone = "tel:0777734664"
+const phone = "tel:" + workshop.phone
 const whatsapp = "https://wa.me/33777734664"
 
-function Wordmark() {
-  return <a className="vc-wordmark" href="#accueil" aria-label="Veny Cars — accueil"><svg viewBox="0 0 90 44" width="72" fill="currentColor" aria-hidden="true"><path d="M1 3h12l12 28L42 3h6L24 42h-6Z M50 3h38l-4 6H56L40 35h30l-4 6H26Z" /></svg></a>
+function Wordmark({inside = false}: {inside?: boolean}) {
+  return <a className="vc-wordmark" href={inside ? "/" : "#accueil"} aria-label="Veny Cars — accueil"><svg viewBox="0 0 90 44" width="72" fill="currentColor" aria-hidden="true"><path d="M1 3h12l12 28L42 3h6L24 42h-6Z M50 3h38l-4 6H56L40 35h30l-4 6H26Z" /></svg></a>
 }
 
-function Nav() {
+export function Nav({inside = false}: {inside?: boolean}) {
+  const menu = inside ? [["L’atelier", "/#services"],["Réalisations","/realisations"],["Véhicules","/vehicules-occasion"],["Contact","/contact"]] : links
+
   const [open, setOpen] = useState(false)
   const [solid, setSolid] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
@@ -39,18 +42,18 @@ function Nav() {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey) }
   }, [])
   return <>
-    <a className="vc-skip" href="#services">Aller au contenu</a>
-    <header className={`vc-nav ${solid || open ? "vc-nav-solid" : ""}`}>
+    <a className="vc-skip" href={inside ? "#contenu" : "#services"}>Aller au contenu</a>
+    <header className={`vc-nav ${inside || solid || open ? "vc-nav-solid" : ""}`}>
       <nav className="vc-nav-inner" aria-label="Navigation principale">
-        <Wordmark />
+        <Wordmark inside={inside} />
         <div className="vc-nav-links">
-          {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          {menu.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </div>
-        <a className="vc-nav-cta" href="#contact">Demander un devis <ArrowUpRight size={17} /></a>
+        <a className="vc-nav-cta" href={inside ? "/devis-carrosserie#contact" : "#contact"} onClick={() => setOpen(false)}>Demander un devis <ArrowUpRight size={17} /></a>
         <button ref={button} className="vc-menu-toggle" aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-controls="vc-mobile-menu" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? <X /> : <Menu />}</button>
       </nav>
       {open && <div id="vc-mobile-menu" className="vc-mobile-menu">
-        {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={20} /></a>)}
+        {menu.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={20} /></a>)}
         <a className="vc-button vc-primary" href={phone} onClick={() => setOpen(false)}><Phone size={17} /> Appeler l’atelier</a>
       </div>}
       <motion.div className="vc-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
@@ -94,11 +97,11 @@ function Opening() {
       <Studio camera={camera} intro={intro} />
       <div className="vc-restoration" data-active={!intro}>
       <motion.div className="vc-hero-image" style={reduce ? undefined : { scale }}>
-        <Image src="/editorial/hero.webp" alt="Simulation de la remise en état d’un coupé graphite" fill loading="eager" unoptimized className="vc-hero-photo" onLoad={() => setLoaded(true)} />
+        <Image src="/editorial/hero.webp" alt="Simulation de la remise en état d’un coupé graphite" fill priority unoptimized className="vc-hero-photo" onLoad={() => setLoaded(true)} />
         {!unavailable && <motion.div aria-hidden="true" className="vc-repair"
           style={{ "--reveal": edge, "--portrait-reveal": portraitEdge } as MotionStyle}>
           <div className={loaded ? "vc-impact vc-impact-ready" : "vc-impact"}>
-            <Image src="/editorial/hero-before.webp" alt="" fill loading="eager" unoptimized className="vc-hero-photo" onError={() => setUnavailable(true)} />
+            <Image src="/editorial/hero-before.webp" alt="" fill loading="eager" fetchPriority="low" unoptimized className="vc-hero-photo" onError={() => setUnavailable(true)} />
           </div>
           {loaded && <motion.div className="vc-reflection" style={{ opacity: sheen }} />}
         </motion.div>}
@@ -128,7 +131,7 @@ function Opening() {
   </section>
 }
 
-function Compare({ item }: { item: Realisation }) {
+export function Compare({ item, detail = false }: { item: Realisation; detail?: boolean }) {
   const [position, setPosition] = useState(50)
   return <article className="vc-comparison">
     <div className="vc-comparison-photo">
@@ -140,31 +143,24 @@ function Compare({ item }: { item: Realisation }) {
       <div className="vc-compare-line" style={{ left: `${position}%` }} aria-hidden="true"><div><MoveHorizontal size={22} /></div></div>
       <input className="vc-compare-input" type="range" min="0" max="100" step="1" value={position} onChange={(e) => setPosition(Number(e.target.value))} aria-label={`Comparer avant et après : ${item.titre}`} />
     </div>
-    <div className="vc-comparison-copy"><h3><Ink>{item.titre}</Ink></h3>{item.information && <p>{item.information}</p>}</div>
+    {!detail && <div className="vc-comparison-copy"><h3><a href={projectPath(item.id)}><Ink>{item.titre}</Ink> <ArrowUpRight className="inline" size={21}/></a></h3></div>}
   </article>
 }
 
-function Gallery() {
-  const [items, setItems] = useState<Realisation[]>([])
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
-  useEffect(() => {
-    let active = true
-    import("@/lib/realisations").then(lib => lib.getRealisations()).then(data => { if (active) { setItems(data); setStatus("ready") } }).catch(() => { if (active) setStatus("error") })
-    return () => { active = false }
-  }, [])
-  if (status !== "ready" || !items.length) return null
+export function Gallery({items}: {items: Realisation[]}) {
+  if (!items.length) return null
   return <section id="galerie" className="vc-section vc-gallery vc-paper">
     <div className="vc-container">
       <div className="vc-section-top">
         <div><p className="vc-kicker"><span /> Réalisations</p><h2 className="vc-heading"><Ink>Les <em>réparations.</em></Ink></h2></div>
-        <div className="vc-section-intro"><p>Faites glisser le curseur pour observer la transformation sur les véhicules confiés à l’atelier.</p></div>
+        <div className="vc-section-intro"><p>Faites glisser le curseur pour observer la transformation sur les véhicules confiés à l’atelier.</p><a className="vc-text-link" href="/realisations">Toutes les réalisations <ArrowUpRight size={17}/></a></div>
       </div>
       {items.length > 0 && <div className="vc-gallery-grid">{items.map(item => <Compare item={item} key={item.id} />)}</div>}
     </div>
   </section>
 }
 
-function Vehicle({ item }: { item: Vehicule }) {
+export function Vehicle({ item, inside = false }: { item: Vehicule; inside?: boolean }) {
   const [index, setIndex] = useState(0)
   const images = item.image_urls ?? []
   const total = images.length
@@ -182,19 +178,13 @@ function Vehicle({ item }: { item: Vehicule }) {
     </div>
     <div className="vc-vehicle-copy"><h3><Ink>{name}</Ink></h3><p>{item.annee} · {item.kilometrage.toLocaleString("fr-FR")} km · {item.carburant}</p>
       {item.information && <p>{item.information}</p>}
-      <div><strong>{item.prix.toLocaleString("fr-FR")} €</strong>{!item.vendu && <a className="vc-text-link" href="#contact">Se renseigner <ArrowUpRight size={17} /></a>}</div>
+      <div><strong>{item.prix.toLocaleString("fr-FR")} €</strong>{!item.vendu && <a className="vc-text-link" href={inside ? "/contact#contact" : "#contact"}>Se renseigner <ArrowUpRight size={17} /></a>}</div>
     </div>
   </article>
 }
 
-function Stock() {
-  const [items, setItems] = useState<Vehicule[]>([])
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
-  useEffect(() => {
-    let active = true
-    import("@/lib/vehicules").then(lib => lib.getVehiculesDisponibles()).then(data => { if (active) { setItems(data); setStatus("ready") } }).catch(() => { if (active) setStatus("error") })
-    return () => { active = false }
-  }, [])
+function Stock({stock}: {stock: Vehicule[] | null}) {
+  const items = stock?.slice(0,6) ?? []
   return <section id="achat-vente" className="vc-stock vc-paper">
     <Drive />
     <div className="vc-container">
@@ -202,17 +192,16 @@ function Stock() {
         <h3><Ink>Quel modèle</Ink><br/><Ink late><em>cherchez-vous ?</em></Ink></h3>
         <div>
           <p>Indiquez-nous vos critères et votre budget. Nos véhicules d’occasion sont contrôlés et garantis. Vous souhaitez vendre le vôtre ? Nous estimons aussi sa valeur de reprise.</p>
-          <a href="#contact" className="vc-text-link">Contacter l’équipe <ArrowUpRight size={18}/></a>
+          <a href="/vehicules-occasion" className="vc-text-link">Véhicules et reprise <ArrowUpRight size={18}/></a>
         </div>
       </div>
-      {status === "loading" && <div className="vc-state" role="status">Chargement des véhicules…</div>}
-      {status === "error" && <div className="vc-state" role="status">Le catalogue est momentanément indisponible. <a href={phone}>Appelez-nous pour connaître les véhicules disponibles.</a></div>}
+      {stock === null && <div className="vc-state" role="status">Le catalogue est momentanément indisponible. <a href={phone}>Appelez-nous pour connaître les véhicules disponibles.</a></div>}
       {items.length > 0 && <div className="vc-stock-grid">{items.map(item => <Vehicle key={item.id} item={item} />)}</div>}
     </div>
   </section>
 }
 
-function Contact() {
+export function Contact() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState("")
@@ -239,8 +228,8 @@ function Contact() {
           <a href={phone} className="vc-contact-phone">07 77 73 46 64 <ArrowUpRight size={22} /></a>
           <a href="tel:0668602236">06 68 60 22 36</a>
           <a href="mailto:venycar69@gmail.com">venycar69@gmail.com</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=1+chemin+des+Platanes+69230+Saint-Genis-Laval" target="_blank" rel="noreferrer" className="vc-address"><MapPin size={20} /> <span>1 chemin des Platanes<br />69230 Saint-Genis-Laval</span><ArrowUpRight size={17} /></a>
-          <p>Lundi – vendredi : 8h30 – 18h30<br />Samedi : sur rendez-vous</p>
+          <a href={workshop.map} target="_blank" rel="noreferrer" className="vc-address"><MapPin size={20} /> <span>{workshop.street}<br />{workshop.postcode} {workshop.town}</span><ArrowUpRight size={17} /></a>
+          <p>{hours}<br />Fermé le samedi</p>
         </div>
         <a className="vc-text-link vc-light" href={whatsapp} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp <ArrowUpRight size={18} /></a>
       </div>
@@ -260,20 +249,32 @@ function Contact() {
   </section>
 }
 
-function Footer() {
-  return <footer className="vc-footer"><Signature /><div className="vc-container">
-    <div className="vc-footer-main"><Wordmark /><p>Carrosserie & peinture automobile<br />Saint-Genis-Laval, Rhône</p><a className="vc-text-link vc-light" href="#accueil">Retour en haut <ArrowUpRight size={17} /></a></div>
+export function Footer({inside = false}: {inside?: boolean}) {
+  return <footer className="vc-footer">{!inside && <Signature />}<div className="vc-container">
+    <nav aria-label="Toutes les pages" className="vc-directory">
+      {slugs.map(slug => <a key={slug} href={"/" + slug}>{directory[slug]} <ArrowUpRight size={15}/></a>)}
+      <a href={workshop.reviews} target="_blank" rel="noopener noreferrer">Donner un avis Google <ArrowUpRight size={15}/></a>
+    </nav>
+    <div className="vc-footer-main"><Wordmark inside={inside} /><p>Carrosserie & peinture automobile<br />Saint-Genis-Laval, Rhône</p><a className="vc-text-link vc-light" href={inside ? "#contenu" : "#accueil"}>Retour en haut <ArrowUpRight size={17} /></a></div>
     <div className="vc-footer-bottom"><span>© {new Date().getFullYear()} Veny Cars</span><span>Photos d’illustration · Pexels — Simulation avant/après générée par IA</span></div>
   </div></footer>
 }
 
-export default function PremiumHome() {
+export default function PremiumHome({work, stock}: {work: Realisation[]; stock: Vehicule[] | null}) {
   return <div className={`vc-site ${display.variable}`}>
     <Nav />
     <main>
-      <Opening /><Gallery />
-      <Services /><Insurance /><Stock /><Contact />
+      <Opening /><Gallery items={work} />
+      <Services /><Insurance /><Stock stock={stock} /><Contact />
     </main>
     <Footer />
+  </div>
+}
+
+export function Inside({children}: {children: React.ReactNode}) {
+  return <div className={`vc-site vc-inside ${display.variable}`}>
+    <Nav inside />
+    <main id="contenu">{children}</main>
+    <Footer inside />
   </div>
 }

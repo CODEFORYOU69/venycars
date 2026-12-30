@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Inter, Playfair_Display } from "next/font/google"
+import { origin } from "@/lib/workshop"
 import "./globals.css"
 
 const inter = Inter({
@@ -9,34 +10,15 @@ const inter = Inter({
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-playfair", preload: false,
 })
 
 export const metadata: Metadata = {
-  icons: { icon: "/logo.png" },
-  title: "Veny Cars — Carrosserie Autos & Peinture à St Genis Laval",
-  description:
-    "Carrosserie, peinture, pare-brise et achat-vente de véhicules à St Genis Laval (69230). Franchise offerte pour tout sinistre assurance. Appelez le 07 77 73 46 64.",
-  keywords: [
-    "carrosserie",
-    "peinture auto",
-    "pare-brise",
-    "achat vente véhicules",
-    "St Genis Laval",
-    "69230",
-    "Veny Cars",
-    "loi Hamon",
-    "franchise offerte",
-  ],
-  openGraph: {
-    title: "Veny Cars — Carrosserie Autos & Peinture",
-    description:
-      "Carrosserie, peinture, pare-brise et achat-vente à St Genis Laval. Franchise offerte pour sinistre assurance.",
-    type: "website",
-    locale: "fr_FR",
-  },
+  metadataBase: new URL(origin),
+  icons: { icon: "/vc.svg" },
+  title: "Veny Cars",
 }
-
+ 
 export default function RootLayout({
   children,
 }: {

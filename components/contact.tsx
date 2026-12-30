@@ -1,5 +1,6 @@
 "use client"
 
+import { workshop, hours } from "@/lib/workshop"
 import { useState, FormEvent } from "react"
 import { motion } from "motion/react"
 import { Button } from "@/components/ui/button"
@@ -165,7 +166,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-primary-dark">Adresse</h4>
-                  <p className="text-gray-600">1 chemin des platanes<br />69230 St Genis Laval</p>
+                  <p className="text-gray-600">{workshop.street}<br />{workshop.postcode} {workshop.town}</p>
                 </div>
               </div>
 
@@ -204,9 +205,9 @@ export default function Contact() {
                 <div>
                   <h4 className="font-semibold text-primary-dark">Horaires</h4>
                   <p className="text-gray-600">
-                    Lun - Ven : 8h30 - 18h30
+                    {hours}
                     <br />
-                    Sam : Sur rendez-vous
+                    Fermé le samedi
                   </p>
                 </div>
               </div>
@@ -215,7 +216,7 @@ export default function Contact() {
             {/* Google Maps */}
             <div className="rounded-xl overflow-hidden shadow-md h-64 md:h-72">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2785.8!2d4.785!3d45.694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s1+chemin+des+platanes+69230+Saint-Genis-Laval!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2785.8!2d4.785!3d45.694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s2+chemin+des+platanes+69230+Saint-Genis-Laval!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

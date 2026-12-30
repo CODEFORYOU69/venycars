@@ -4,8 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { UploadButton } from "@uploadthing/react"
-import type { OurFileRouter } from "@/app/api/uploadthing/core"
+import PrivatePhoto from "./private-photo"
 import type { RealisationInsert } from "@/lib/realisations"
 import { X } from "lucide-react"
 
@@ -54,16 +53,18 @@ export default function RealisationForm({ onSubmit, onCancel }: Props) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Informations supplémentaires</label>
+        <label className="block text-sm font-medium text-gray-700 mb-1">Déroulement de la réparation</label>
         <textarea
           value={form.information}
           onChange={(e) => setForm({ ...form, information: e.target.value })}
-          placeholder="Détails du travail réalisé..."
+          placeholder="Décrivez les dégâts, les étapes, la finition et le temps passé. Ne mentionnez pas le client ni son immatriculation."
+          required
           rows={3}
           className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </div>
 
+      <p className="text-sm text-gray-700">La fiche sera publique. Avant l’envoi, tracez un rectangle sur chaque plaque et visage avec le doigt ou la souris. Vérifiez les deux photos et l’autorisation de publication.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Photo Avant */}
         <div>
@@ -80,21 +81,7 @@ export default function RealisationForm({ onSubmit, onCancel }: Props) {
               </button>
             </div>
           ) : (
-            <UploadButton<OurFileRouter, "realisationImage">
-              endpoint="realisationImage"
-              appearance={{
-                button: "bg-primary border-2 border-primary text-white hover:bg-transparent hover:text-primary transition-colors",
-                allowedContent: "text-primary",
-              }}
-              onClientUploadComplete={(res) => {
-                if (res?.[0]) {
-                  setForm({ ...form, image_avant_url: res[0].ufsUrl })
-                }
-              }}
-              onUploadError={(error) => {
-                alert(`Erreur upload: ${error.message}`)
-              }}
-            />
+            <PrivatePhoto label="Avant" onReady={url => setForm(current => ({ ...current, image_avant_url: url }))} />
           )}
         </div>
 
@@ -113,21 +100,7 @@ export default function RealisationForm({ onSubmit, onCancel }: Props) {
               </button>
             </div>
           ) : (
-            <UploadButton<OurFileRouter, "realisationImage">
-              endpoint="realisationImage"
-              appearance={{
-                button: "bg-primary border-2 border-primary text-white hover:bg-transparent hover:text-primary transition-colors",
-                allowedContent: "text-primary",
-              }}
-              onClientUploadComplete={(res) => {
-                if (res?.[0]) {
-                  setForm({ ...form, image_apres_url: res[0].ufsUrl })
-                }
-              }}
-              onUploadError={(error) => {
-                alert(`Erreur upload: ${error.message}`)
-              }}
-            />
+            <PrivatePhoto label="Après" onReady={url => setForm(current => ({ ...current, image_apres_url: url }))} />
           )}
         </div>
       </div>

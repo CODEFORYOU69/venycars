@@ -50,7 +50,7 @@ export function Services() {
             <p className="vc-kicker"><span /> Expertise 0{i+1} / 03</p>
             <h2 className="vc-heading"><Ink>{title}</Ink><br/><Ink late><em>{accent}</em></Ink></h2>
             <p>{copy}</p>
-            <a href="#contact" className="vc-text-link">Demander un devis <ArrowUpRight size={17} /></a>
+            <a href={["/carrosserie","/peinture-automobile","/pare-brise"][i]} className="vc-text-link">Découvrir la prestation <ArrowUpRight size={17} /></a>
           </div>
         </article>)}
       </div>
@@ -78,7 +78,7 @@ export function Insurance() {
         <p className="vc-kicker"><span /> Franchise offerte jusqu’à</p>
         <h3 className="vc-sum"><Ink>300<em> €</em></Ink></h3>
         <p>Pour les sinistres pris en charge par l’assurance. Conditions à confirmer avec l’atelier.</p>
-        <a href="#contact" className="vc-button vc-primary">Parler de mon sinistre <ArrowUpRight size={18}/></a>
+        <a href="/sinistre-assurance" className="vc-button vc-primary">Comprendre la prise en charge <ArrowUpRight size={18}/></a>
       </div>
     </div>
   </section>
