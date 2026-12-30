@@ -212,7 +212,8 @@ export function Contact() {
     const fields = new FormData(form)
     setSending(true); setError("")
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: fields.get("name"), phone: fields.get("phone"), email: fields.get("email"), message: fields.get("message") }) })
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: fields.get("name"), phone: fields.get("phone"), email: fields.get("email"), message: fields.get("message"), website: fields.get("website") }) })
+      if (res.status === 429) { setError("Merci de patienter quelques minutes ou de nous appeler au 07 77 73 46 64."); return }
       if (!res.ok) throw new Error("Échec")
       form.reset(); setSent(true)
     } catch { setError("Impossible d’envoyer votre message. Réessayez ou appelez-nous directement.") }
@@ -234,12 +235,13 @@ export function Contact() {
         <a className="vc-text-link vc-light" href={whatsapp} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp <ArrowUpRight size={18} /></a>
       </div>
       <div className="vc-contact-form">
-        {sent ? <div role="status" className="vc-success"><Check size={38} /><h3><Ink>Message envoyé.</Ink></h3><p>Nous vous répondrons dans les plus brefs délais.</p><button className="vc-button vc-primary" onClick={() => setSent(false)}>Envoyer un autre message <ArrowRight size={18} /></button></div> :
+        {sent ? <div role="status" className="vc-success"><Check size={38} /><h3><Ink>Demande reçue.</Ink></h3><p>Nous vous répondrons dans les plus brefs délais.</p><button className="vc-button vc-primary" onClick={() => setSent(false)}>Envoyer un autre message <ArrowRight size={18} /></button></div> :
           <form onSubmit={submit}>
             <h3><Ink>Demander <em>un devis.</em></Ink></h3>
+            <div hidden><input aria-hidden="true" tabIndex={-1} autoComplete="off" name="website" /></div>
             <label htmlFor="vc-name">Nom complet</label><input id="vc-name" name="name" autoComplete="name" maxLength={200} placeholder="Votre nom" required />
             <label htmlFor="vc-tel">Téléphone</label><input id="vc-tel" name="phone" type="tel" autoComplete="tel" maxLength={50} placeholder="06 00 00 00 00" required />
-            <label htmlFor="vc-email">Email (facultatif)</label><input id="vc-email" name="email" type="email" autoComplete="email" maxLength={254} placeholder="vous@exemple.fr" />
+            <label htmlFor="vc-email">Email (facultatif)</label><input id="vc-email" name="email" type="email" autoComplete="email" maxLength={254} placeholder="Pour recevoir une confirmation" />
             <label htmlFor="vc-message">Votre demande</label><textarea id="vc-message" name="message" rows={4} maxLength={8000} placeholder="Marque, modèle, nature de l’intervention…" required />
             {error && <p className="vc-error" role="alert">{error}</p>}
             <button type="submit" className="vc-button vc-primary" disabled={sending}>{sending ? "Envoi en cours…" : "Envoyer ma demande"} <ArrowUpRight size={19} /></button>

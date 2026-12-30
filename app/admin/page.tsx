@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Plus, Car, Images } from "lucide-react"
+import DevisPanel from "@/components/admin/devis"
+import { Plus, Car, Images, Inbox } from "lucide-react"
 import VehiculeForm from "@/components/admin/vehicule-form"
 import VehiculeTable from "@/components/admin/vehicule-table"
 import RealisationForm from "@/components/admin/realisation-form"
@@ -23,7 +24,7 @@ import {
   type RealisationInsert,
 } from "@/lib/realisations"
 
-type Tab = "vehicules" | "galerie"
+type Tab = "vehicules" | "galerie" | "devis"
 
 export default function AdminDashboard() {
   const [tab, setTab] = useState<Tab>("vehicules")
@@ -105,7 +106,7 @@ export default function AdminDashboard() {
         <a className="underline underline-offset-4" href="/avis-veny-cars.png" download>Télécharger le QR code</a>
       </aside>
       {/* Tabs */}
-      <div className="flex gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-6">
         <button
           onClick={() => setTab("vehicules")}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -128,8 +129,15 @@ export default function AdminDashboard() {
           <Images className="w-4 h-4" />
           Galerie ({realisations.length})
         </button>
+        <button onClick={() => setTab("devis")} aria-pressed={tab === "devis"}
+          className={"flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors " +
+            (tab === "devis" ? "bg-primary text-white" : "bg-white text-gray-600 hover:bg-gray-100")}>
+          <Inbox className="w-4 h-4" />
+          Demandes de devis
+        </button>
       </div>
 
+      {tab === "devis" && <DevisPanel />}
       {/* Vehicules tab */}
       {tab === "vehicules" && (
         <div className="space-y-6">
