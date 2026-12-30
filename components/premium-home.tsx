@@ -256,7 +256,7 @@ export function Footer({inside = false}: {inside?: boolean}) {
       <a href={workshop.reviews} target="_blank" rel="noopener noreferrer">Donner un avis Google <ArrowUpRight size={15}/></a>
     </nav>
     <div className="vc-footer-main"><Wordmark inside={inside} /><p>Carrosserie & peinture automobile<br />Saint-Genis-Laval, Rhône</p><a className="vc-text-link vc-light" href={inside ? "#contenu" : "#accueil"}>Retour en haut <ArrowUpRight size={17} /></a></div>
-    <div className="vc-footer-bottom"><span>© {new Date().getFullYear()} Veny Cars</span><span>Photos d’illustration · Pexels — Simulation avant/après générée par IA</span></div>
+    <div className="vc-footer-bottom"><span>© {new Date().getFullYear()} Veny Cars</span><span>Photos d’illustration · Pexels · <a className="underline" href="/studio/credits.txt">Renault Master © Alexander Migl (adapté, CC BY-SA 4.0)</a> — Simulation avant/après générée par IA</span></div>
   </div></footer>
 }
 

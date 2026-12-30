@@ -9,22 +9,41 @@
   linear-gradient(to bottom,#797570,#393736 18%,#151516 54%,#090a0b);
   mask-image:linear-gradient(transparent,#000 6%); }
 .studio-sticky::before { position:absolute; content:""; inset:0; z-index:1; pointer-events:none; opacity:.085; background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E"); }
-.studio-type { position:absolute; top:18%; width:100%; text-align:center; color:#f9f6ec; }
+.studio-type { position:absolute; top:16%; width:100%; text-align:center; color:#f9f6ec; }
 .studio-type p,.studio-foot,.vc-site .vc-kicker { font:500 11px/1.3 var(--font-inter), sans-serif; letter-spacing:.16em; text-transform:uppercase; }
 .studio-type p { display:flex; align-items:center; justify-content:center; gap:1.35em; letter-spacing:.27em; animation:arrive 1s .1s both; }
 .studio-type i { display:block; width:4px; height:4px; background:#ebc099; border-radius:50%; }
-.vc-site .studio-type h1 { font:400 min(19.2vw,29svh)/.98 var(--display),serif; letter-spacing:-.055em; animation:arrive 1.15s cubic-bezier(.22,.74,.18,1) both; }
+.vc-site .studio-type h1 { font:400 min(19.2vw,26svh)/.98 var(--display),serif; letter-spacing:-.055em; animation:arrive 1.15s cubic-bezier(.22,.74,.18,1) both; }
 .studio-type em { font-weight:400; margin-left:-.035em; }
-.studio-space { position:absolute; width:min(100vw,158svh); height:100%; left:50%; translate:-50% 0; perspective:920px; perspective-origin:50% 54%; }
+.studio-space { position:absolute; width:min(100vw,146svh); height:100%; left:50%; translate:-50% 0; perspective:920px; perspective-origin:50% 54%; }
 .studio-car { position:absolute; transform-style:preserve-3d; }
-.studio-car::before { content:""; position:absolute; bottom:-9%; height:24%; width:114%; left:-7%; background:radial-gradient(ellipse closest-side,#000 35%,#050506ee 55%,transparent 100%); }
 .studio-arrive { position:relative; animation:park 1.55s cubic-bezier(.17,.8,.2,1) both; }
-.car-center { width:31%; bottom:20%; left:34.5%; }
-.car-left { width:35.5%; left:5%; bottom:26%; --from:29%; }
-.car-right { width:39%; right:4.5%; bottom:26%; --from:-22%; }
-.studio-photo { display:block; width:100%; -webkit-box-reflect:below -2px linear-gradient(transparent 46%,#0002 85%,#0004); }
-.car-left .studio-photo { filter:saturate(.48) contrast(1.1) brightness(.92); }
-.car-right .studio-photo { filter:saturate(.45) brightness(.78); }
+/* The contact patches follow the tyre positions in each SVG, including on entry. */
+.studio-arrive::before {
+  content:""; position:absolute; inset:0 0 -12%; pointer-events:none;
+  background:var(--tyres), radial-gradient(ellipse 50% 10% at 50% 85%,#000 29%,#000d 52%,transparent);
+}
+.car-center {
+  width:29%; bottom:18.5%; left:35.5%;
+  --tyres:radial-gradient(ellipse 13% 2.4% at 11% 89%,#000 32%,transparent),
+          radial-gradient(ellipse 13% 2.4% at 90% 89%,#000 32%,transparent);
+}
+.car-left {
+  width:40%; left:2%; bottom:23%; --from:29%;
+  --tyres:radial-gradient(ellipse 12% 4% at 11% 86%,#000 40%,transparent),
+          radial-gradient(ellipse 15% 4% at 54% 89%,#000 35%,transparent),
+          radial-gradient(ellipse 10% 3% at 91% 83%,#000 40%,transparent),
+          radial-gradient(ellipse 48% 8% at 44% 88%,#000b,transparent);
+}
+.car-right {
+  width:34.5%; right:4.5%; bottom:22%; --from:-22%;
+  --tyres:radial-gradient(ellipse 13% 3% at 44% 89%,#000 32%,transparent),
+          radial-gradient(ellipse 12% 3% at 90% 84%,#000 36%,transparent),
+          radial-gradient(ellipse 9% 2% at 10% 72%,#000 35%,transparent);
+}
+.studio-photo { position:relative; display:block; width:100%; -webkit-box-reflect:below -2px linear-gradient(transparent 62%,#0001 82%,#0003); }
+.car-left .studio-photo { filter:saturate(.22) brightness(.77); }
+.car-right .studio-photo { filter:saturate(.45) brightness(.72); }
 .car-center .studio-photo { filter:saturate(.52); }
 .studio-beam { position:absolute; top:51%; left:19%; width:22%; height:3%; translate:-50%; background:radial-gradient(ellipse closest-side,#fff,transparent); animation:light 1.7s ease-out both; }
 .studio-beam::after { content:""; position:absolute; inset:-450% 0; background:radial-gradient(ellipse closest-side,#d4e9ff60,transparent); }
@@ -39,7 +58,7 @@
 .studio-enter svg { animation:drop 2.7s ease-in-out infinite; }
 @keyframes drop { 50% { transform:translateY(4px) } }
 @keyframes light { 0%,38% { opacity:0 } 60% {opacity:1} 100% {opacity:.55} }
-@keyframes park { from { transform:translate3d(var(--from,0%), -5%, -240px); opacity:.15 } to { transform:translate3d(0,0,0); opacity:1 } }
+@keyframes park { from { transform:translate3d(var(--from,0%), 0, -240px); opacity:.15 } to { transform:translate3d(0,0,0); opacity:1 } }
 @keyframes arrive { from { transform:translateY(30px); opacity:0; filter:blur(8px) } to { transform:none; opacity:1; filter:none } }
 
 /* Typography and navigation */
@@ -116,20 +135,20 @@
   .vc-facet h3 { font-size:clamp(32px,7.6vw,51px); }
 }
 @media (max-aspect-ratio: 11/10) {
-  .studio-type { top:22%; }
+  .studio-type { top:21%; }
   .studio-space { width:min(109vw,106svh); }
-  .vc-site .studio-type h1 { font-size:23vw; }
-  .car-center { width:38%; left:31%; bottom:24%; }
-  .car-left { width:36%; left:5%; bottom:30%; }
-  .car-right { width:39%; right:5%; bottom:30%; }
+  .vc-site .studio-type h1 { font-size:min(22vw,21svh); }
+  .car-center { width:35%; left:32.5%; bottom:24%; }
+  .car-left { width:39%; left:5%; bottom:28%; }
+  .car-right { width:37%; right:5%; bottom:29%; }
   .studio-ground { top:61%; }
 }
 @media (max-aspect-ratio: 7/10) {
-  .studio-type { top:26%; }
+  .studio-type { top:24%; }
   .studio-space { width:115vw; }
-  .car-center { width:42%; left:29%; bottom:29%; }
-  .car-left { width:36%; left:7.5%; bottom:35%; }
-  .car-right { width:40%; right:7.5%; bottom:35%; }
+  .car-center { width:38%; left:31%; bottom:29%; }
+  .car-left { width:38%; left:7.5%; bottom:33%; }
+  .car-right { width:38%; right:7.5%; bottom:34%; }
   .studio-ground { top:59%; }
   .vc-site .studio-type h1 { font-size:27vw; margin-top:1.8svh; }
 }
@@ -153,7 +172,8 @@
   .vc-site .vc-contact-form h3 { font-size:40px; }
 }
 @media (max-height:590px) {
-  .studio-type { top:21%; }
+  .studio-type { top:17%; }
+  .vc-site .studio-type h1 { font-size:min(22vw,24svh); }
   .studio-type p { font-size:8px; }
   .studio-foot .studio-enter span { width:33px; height:33px; }
   .studio-foot { bottom:1%; }
