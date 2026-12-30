@@ -15,19 +15,20 @@
 .studio-type i { display:block; width:4px; height:4px; background:#ebc099; border-radius:50%; }
 .vc-site .studio-type h1 { font:400 min(19.2vw,29svh)/.98 var(--display),serif; letter-spacing:-.055em; animation:arrive 1.15s cubic-bezier(.22,.74,.18,1) both; }
 .studio-type em { font-weight:400; margin-left:-.035em; }
-.studio-space { position:absolute; width:min(100vw,174svh); height:100%; left:50%; translate:-50% 0; perspective:920px; perspective-origin:50% 54%; }
+.studio-space { position:absolute; width:min(100vw,158svh); height:100%; left:50%; translate:-50% 0; perspective:920px; perspective-origin:50% 54%; }
 .studio-car { position:absolute; transform-style:preserve-3d; }
 .studio-car::before { content:""; position:absolute; bottom:-9%; height:24%; width:114%; left:-7%; background:radial-gradient(ellipse closest-side,#000 35%,#050506ee 55%,transparent 100%); }
 .studio-arrive { position:relative; animation:park 1.55s cubic-bezier(.17,.8,.2,1) both; }
-.car-center { width:37%; bottom:22%; left:31.5%; }
-.car-left { width:36%; left:4.7%; bottom:29%; --from:29%; }
-.car-right { width:47%; right:3.3%; bottom:29%; --from:-22%; }
+.car-center { width:31%; bottom:20%; left:34.5%; }
+.car-left { width:35.5%; left:5%; bottom:26%; --from:29%; }
+.car-right { width:39%; right:4.5%; bottom:26%; --from:-22%; }
 .studio-photo { display:block; width:100%; -webkit-box-reflect:below -2px linear-gradient(transparent 46%,#0002 85%,#0004); }
-.car-left .studio-photo { filter:grayscale(.8) brightness(.77); }
-.car-right .studio-photo { filter:saturate(.6) brightness(1.2); }
-.studio-beam { position:absolute; top:46%; left:12%; width:22%; height:3%; translate:-50%; background:radial-gradient(ellipse closest-side,#fff,transparent); animation:light 1.7s ease-out both; }
+.car-left .studio-photo { filter:saturate(.48) contrast(1.1) brightness(.92); }
+.car-right .studio-photo { filter:saturate(.45) brightness(.78); }
+.car-center .studio-photo { filter:saturate(.52); }
+.studio-beam { position:absolute; top:51%; left:19%; width:22%; height:3%; translate:-50%; background:radial-gradient(ellipse closest-side,#fff,transparent); animation:light 1.7s ease-out both; }
 .studio-beam::after { content:""; position:absolute; inset:-450% 0; background:radial-gradient(ellipse closest-side,#d4e9ff60,transparent); }
-.studio-beam + .studio-beam { left:86%; }
+.studio-beam + .studio-beam { left:83%; }
 .studio-curtain { background:#0b0b0b; opacity:0; }
 .studio-foot { position:absolute; inset:auto var(--vc-pad) 4.5%; display:grid; grid-template-columns:1fr auto 1fr; align-items:end; font-size:10px; }
 .studio-foot a { display:flex; gap:10px; align-items:center; width:fit-content; min-height:42px; }
@@ -115,21 +116,22 @@
   .vc-facet h3 { font-size:clamp(32px,7.6vw,51px); }
 }
 @media (max-aspect-ratio: 11/10) {
-  .studio-type { top:24%; }
-  .studio-space { width:min(122vw,139svh); }
+  .studio-type { top:22%; }
+  .studio-space { width:min(109vw,106svh); }
   .vc-site .studio-type h1 { font-size:23vw; }
-  .car-center { width:44%; left:28%; bottom:27%; }
-  .car-left,.car-right { bottom:34%; }
-  .studio-ground { top:59%; }
+  .car-center { width:38%; left:31%; bottom:24%; }
+  .car-left { width:36%; left:5%; bottom:30%; }
+  .car-right { width:39%; right:5%; bottom:30%; }
+  .studio-ground { top:61%; }
 }
 @media (max-aspect-ratio: 7/10) {
-  .studio-type { top:27%; }
-  .studio-space { width:138vw; }
-  .car-center { width:50%; left:25%; bottom:29%; }
-  .car-left { width:39%; left:6%; bottom:37%; }
-  .car-right { width:52%; right:6%; bottom:37%; }
-  .studio-ground { top:58%; }
-  .vc-site .studio-type h1 { font-size:29vw; margin-top:1.8svh; }
+  .studio-type { top:26%; }
+  .studio-space { width:115vw; }
+  .car-center { width:42%; left:29%; bottom:29%; }
+  .car-left { width:36%; left:7.5%; bottom:35%; }
+  .car-right { width:40%; right:7.5%; bottom:35%; }
+  .studio-ground { top:59%; }
+  .vc-site .studio-type h1 { font-size:27vw; margin-top:1.8svh; }
 }
 @media (max-width:650px) {
   .studio-type p { font-size:9px; gap:1em; letter-spacing:.19em; }
